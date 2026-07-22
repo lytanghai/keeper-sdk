@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: sdk
+
+custom:
+  rest-client:
+    enabled: true
+    logging:
+      enabled: true
+    clients:
+      customer-connector:
+        connect-timeout: 2000ms
+        read-timeout: 5000ms
+        connection-request-timeout: 2000ms
+        ssl-enabled: false
+        connection-pool:
+          max-total: 200
+          max-per-route: 100
+          ttl: 300000ms
+          validate-after-inactivity: 2000ms
+          evict-idle-connections: 30000ms

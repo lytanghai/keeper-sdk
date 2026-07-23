@@ -13,10 +13,9 @@ public class CustomerService {
     private final RedisTemplate<String, CustomerResponse> customerRedisTemplate;
 
     private void getCustomer(String customerId){
-        CustomerResponse response = null;
         HashOperations<String, String, CustomerResponse> hashOperations =
                 customerRedisTemplate.opsForHash();
-        response = hashOperations.get("aml-screening-customer", customerId);
+        CustomerResponse response = hashOperations.get("aml-screening-customer", customerId);
     }
 
 }

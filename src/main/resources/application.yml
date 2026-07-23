@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: sdk
+  data:
+    redis:
+      host: xxxxxxx
+      port: 10000
+      timeout: 30000
+      enabledSSL: true
+      enabledVault: true
+      enabledRedisPassword: true
+      message-response-key: 'DEV-CORE:MESSAGE:RESPONSE:'  # if you have other customer redis template

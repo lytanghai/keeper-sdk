@@ -1,0 +1,26 @@
+spring:
+  freemarker:
+    suffix: .ftlh
+    charset: UTF-8
+    content-type: text/html; charset=UTF-8
+    settings:
+      recognize_standard_file_extensions: true
+  application:
+    name: sdk
+
+webclient:
+  pool:
+    name: ${spring.application.name}
+    maxConnections: 500
+    maxIdleTime: 20s
+    maxLifeTime: 60s
+    pendingAcquireTimeout: 60s
+    evictInBackground: 60s
+
+  timeout:
+    connectTimeoutMillis: 10000 # 10 seconds to make a connection
+    responseTimeoutMillis: 45000 # 45 seconds to get a response
+    readTimeoutSocketMillis: 45000 # 45 seconds to read the response
+    writeTimeoutSocketMillis: 45000 # 45 seconds to write the request
+
+

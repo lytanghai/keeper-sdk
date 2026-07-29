@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: sdk
+
+
+resilience:
+  enabled: false
+  circuitBreaker:
+    instances:
+      default:
+        failureRateThreshold: 50
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 20
+        waitDurationInOpenState: 864000 # 10 day
+        permittedNumberOfCallsInHalfOpenState: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+      transaction:
+        failureRateThreshold: 40
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        waitDurationInOpenState: 5000
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+      account-update:
+        failureRateThreshold: 40
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        waitDurationInOpenState: 5000
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+      digital-loan:
+        failureRateThreshold: 40
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        waitDurationInOpenState: 5000
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+  retry:
+    instances:
+      transaction:
+        maxAttempts: 3
+        waitDuration: 500
+      upgrade-profile:
+        maxAttempts: 2
+        waitDuration: 300
+      digital-loan:
+        maxAttempts: 5
+        waitDuration: 1000
+
+  rateLimiter:
+    instances:
+      transaction:
+        limitForPeriod: 5
+        limitRefreshPeriod: 5
+        timeoutDuration: 200
+      digital-loan:
+        limitForPeriod: 2
+        limitRefreshPeriod: 10
+        timeoutDuration: 500
+
+service:
+  baseUrl: http://localhost:8083/mlops
+  txnEvent: /error
+  timeout: 31000
+  enableCircuit: true
+  applyDefault: true
+  retryDelay: 10000
+  maxRetries: 3
